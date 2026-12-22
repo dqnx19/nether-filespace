@@ -1,0 +1,13 @@
+{
+  "name": "nether-filespace",
+  "productName": "Nether Filespace",
+  "version": "1.0.0",
+  "description": "A modern desktop file explorer.",
+  "main": "electron.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^39.0.0"
+  }
+}
