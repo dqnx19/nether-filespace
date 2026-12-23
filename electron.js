@@ -1,5 +1,4 @@
-const { app, BrowserWindow } = require('electron');
-const path = require('node:path');
+import { app, BrowserWindow } from 'electron';
 
 function createWindow() {
     const window = new BrowserWindow({
@@ -10,9 +9,9 @@ function createWindow() {
         title: 'Nether Filespace',
 
         webPreferences: {
-            contextIsolation: true,
-            nodeIntegration: false
-        }
+            contextIsolation: false,
+            nodeIntegration: true,
+        },
     });
 
     window.loadFile('index.html');
