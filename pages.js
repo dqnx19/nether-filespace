@@ -10,10 +10,7 @@ Text.useStyles();
 Heading.useStyles();
 Cards.useStyles();
 
-let linux = false;
-if (typeof process !== "undefined") {
-    linux = true
-}
+const linux = typeof process !== "undefined" && process.platform === "linux";
 
 App.create({
     theme: "dark",
