@@ -21,28 +21,36 @@ App.create({
 
 Main.create();
 
+
+
 async function showHome() {
     if (linux) {
-        const module = await import("./partitions.js");
-        const partitions = await module.getPartitions();
-        console.log(partitions)
-
         Cards.create({
             parent: "main",
             id: "partitions",
             cards: []
         })
+        const { createRequire } = process.getBuiltinModule("node:module");
+        const require = createRequire(import.meta.url);
+        
+        const psutil = require("@jkuri/psutil");
+        let partitions = await psutil.getDiskPartitionsAsync();
+        partitions = partitions.filter(partition => {
+            if (!partition.mountpoint) return false;
+            if (["/boot", "/boot/efi"].includes(partition.mountpoint)) return false;
+            if (["tmpfs", "sysfs", "proc"].includes(partition.fstype)) return false;
+            return true;
+        });
+        console.log(partitions);
 
         partitions.forEach(partition => {
-            if (partition.name === "" || partition.mountpoints.length === 0) {
-                return;
-            }
             Cards.addCard({
                 parent: "partitions",
                 image: "",
-                heading: partition.name
+                heading: partition.mountpoint,
+                onclick: () => { }
             })
-        });
+        })
 
     } else {
         Heading.create({
