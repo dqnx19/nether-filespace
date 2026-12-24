@@ -1,8 +1,8 @@
-import * as App from "https://web-ui.nether.click/components/js/App.js";
-import * as Main from "https://web-ui.nether.click/components/js/Main.js";
-import * as Text from "https://web-ui.nether.click/components/js/Text.js";
-import * as Heading from "https://web-ui.nether.click/components/js/Heading.js";
-import * as Cards from "https://web-ui.nether.click/components/js/Cards.js"
+import * as App from "https://resolvedui.nether.click/components/js/App.js";
+import * as Main from "https://resolvedui.nether.click/components/js/Main.js";
+import * as Text from "https://resolvedui.nether.click/components/js/Text.js";
+import * as Heading from "https://resolvedui.nether.click/components/js/Heading.js";
+import * as Cards from "https://resolvedui.nether.click/components/js/Cards.js"
 
 App.useStyles();
 Main.useStyles();
