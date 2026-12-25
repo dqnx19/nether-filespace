@@ -2,13 +2,15 @@ import * as App from "https://resolvedui.nether.click/components/js/App.js";
 import * as Main from "https://resolvedui.nether.click/components/js/Main.js";
 import * as Text from "https://resolvedui.nether.click/components/js/Text.js";
 import * as Heading from "https://resolvedui.nether.click/components/js/Heading.js";
-import * as Cards from "https://resolvedui.nether.click/components/js/Cards.js"
+import * as Cards from "https://resolvedui.nether.click/components/js/Cards.js";
+import * as Table from "https://resolvedui.nether.click/components/js/Table.js"
 
 App.useStyles();
 Main.useStyles();
 Text.useStyles();
 Heading.useStyles();
 Cards.useStyles();
+Table.useStyles();
 
 const linux = typeof process !== "undefined" && process.platform === "linux";
 
@@ -36,7 +38,7 @@ async function showHome() {
         })
         const { createRequire } = process.getBuiltinModule("node:module");
         const require = createRequire(import.meta.url);
-        
+
         const psutil = require("@jkuri/psutil");
         let partitions = await psutil.getDiskPartitionsAsync();
         partitions = partitions.filter(partition => {
@@ -52,10 +54,56 @@ async function showHome() {
                 parent: "partitions",
                 image: "",
                 heading: partition.mountpoint,
-                onclick: () => { }
+                onclick: () => { showDirectory(partition.mountpoint) }
             })
         })
 
+    } else {
+        Heading.create({
+            parent: "main",
+            content: "Your platform is not supported",
+            level: 1
+        })
+    }
+}
+
+async function showDirectory(directory) {
+    if (linux) {
+        wipeMain();
+
+        const { createRequire } = process.getBuiltinModule("node:module");
+        const require = createRequire(import.meta.url);
+
+        const fs = require("node:fs/promises");
+
+        const entries = await fs.readdir(directory, {
+            withFileTypes: true
+        });
+
+        console.log(entries);
+
+        Text.create({
+            parent: "main",
+            objects: [
+                {
+                    type: "paragraph",
+                    text: "Current directory: " + directory
+                }
+            ]
+        })
+
+        const table = document.createElement("table");
+        entries.forEach(entry => {
+            const tableRow = document.createElement("tr");
+
+            tableRow.innerHTML = `
+            <td>${entry.name}
+        `;
+            tableRow.onclick = () => { showDirectory(entry.parentPath + "/" + entry.name) }
+            table.appendChild(tableRow);
+        });
+
+        document.querySelector("main").appendChild(table);
     } else {
         Heading.create({
             parent: "main",
