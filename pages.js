@@ -90,7 +90,7 @@ async function showDirectory(directory) {
             return {
                 parent: entry.parentPath,
                 name: entry.name,
-                type: entry.isDirectory ? "Directory" : "File" + entry.isSymbolicLink ? "(Symbolic Link)" : "",
+                type: (entry.isDirectory() ? "Directory" : "File") + (entry.isSymbolicLink() ? " (Symbolic Link)" : ""),
             }
         })
 
@@ -114,7 +114,9 @@ async function showDirectory(directory) {
                 <td>${entry.name}</td>
                 <td>${entry.type}</td>
             `;
-            tableRow.onclick = () => { showDirectory(entry.parent + "/" + entry.name) }
+            if (entry.type.includes("Directory")) {
+                tableRow.onclick = () => { showDirectory(entry.parent + "/" + entry.name) }
+            }
             table.appendChild(tableRow);
         });
 
