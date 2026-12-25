@@ -117,6 +117,12 @@ async function showDirectory(directory) {
             if (entry.type.includes("Directory")) {
                 tableRow.onclick = () => { showDirectory(entry.parent + "/" + entry.name) }
             }
+            if (entry.type.includes("File")) {
+                tableRow.onclick = async () => {
+                    const { shell } = require('electron');
+                    await shell.openPath(entry.parent + "/" + entry.name);
+                }
+            }
             table.appendChild(tableRow);
         });
 
