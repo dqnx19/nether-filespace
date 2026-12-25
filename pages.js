@@ -21,9 +21,13 @@ App.create({
 
 Main.create();
 
-
+const wipeMain = () => {
+    document.querySelector("main").innerHTML = ""
+}
 
 async function showHome() {
+    wipeMain()
+
     if (linux) {
         Cards.create({
             parent: "main",
