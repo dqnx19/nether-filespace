@@ -4,6 +4,7 @@ import * as Text from "https://resolvedui.nether.click/components/js/Text.js";
 import * as Heading from "https://resolvedui.nether.click/components/js/Heading.js";
 import * as Cards from "https://resolvedui.nether.click/components/js/Cards.js";
 import * as Table from "https://resolvedui.nether.click/components/js/Table.js"
+import * as Button from "https://resolvedui.nether.click/components/js/Button.js"
 
 App.useStyles();
 Main.useStyles();
@@ -11,6 +12,7 @@ Text.useStyles();
 Heading.useStyles();
 Cards.useStyles();
 Table.useStyles();
+Button.useStyles();
 
 const linux = typeof process !== "undefined" && process.platform === "linux";
 
@@ -74,6 +76,7 @@ async function showDirectory(directory) {
         const { createRequire } = process.getBuiltinModule("node:module");
         const require = createRequire(import.meta.url);
         const fs = require("node:fs/promises");
+        const path = require("node:path")
 
         let entries = await fs.readdir(directory, {
             withFileTypes: true
@@ -105,6 +108,14 @@ async function showDirectory(directory) {
                 }
             ]
         });
+
+        Button.create({
+            parent: "main",
+            text: "Go to parent directory",
+            onclick: () => {
+                showDirectory(path.dirname(directory));
+            }
+        })
 
         const table = document.createElement("table");
         entries.forEach(entry => {
