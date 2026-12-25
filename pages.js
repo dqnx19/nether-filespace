@@ -73,12 +73,26 @@ async function showDirectory(directory) {
 
         const { createRequire } = process.getBuiltinModule("node:module");
         const require = createRequire(import.meta.url);
-
         const fs = require("node:fs/promises");
 
-        const entries = await fs.readdir(directory, {
+        let entries = await fs.readdir(directory, {
             withFileTypes: true
         });
+
+        entries = entries.filter(entry =>
+            !entry.isBlockDevice() &&
+            !entry.isCharacterDevice() &&
+            !entry.isFIFO() &&
+            !entry.isSocket()
+        );
+
+        entries = entries.map(entry => {
+            return {
+                parent: entry.parentPath,
+                name: entry.name,
+                type: entry.isDirectory ? "Directory" : "File" + entry.isSymbolicLink ? "(Symbolic Link)" : "",
+            }
+        })
 
         console.log(entries);
 
@@ -90,16 +104,17 @@ async function showDirectory(directory) {
                     text: "Current directory: " + directory
                 }
             ]
-        })
+        });
 
         const table = document.createElement("table");
         entries.forEach(entry => {
             const tableRow = document.createElement("tr");
 
             tableRow.innerHTML = `
-            <td>${entry.name}
-        `;
-            tableRow.onclick = () => { showDirectory(entry.parentPath + "/" + entry.name) }
+                <td>${entry.name}</td>
+                <td>${entry.type}</td>
+            `;
+            tableRow.onclick = () => { showDirectory(entry.parent + "/" + entry.name) }
             table.appendChild(tableRow);
         });
 
